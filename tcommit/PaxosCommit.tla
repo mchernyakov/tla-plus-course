@@ -27,7 +27,7 @@
 (* RMs spontaneously issue Prepared messages and we ignore Prepare         *)
 (* messages.                                                               *)
 (***************************************************************************)
-EXTENDS Integers
+EXTENDS Integers, TLC
 
 Maximum(S) ==
   (*************************************************************************)
@@ -41,6 +41,8 @@ CONSTANT RM,             \* The set of resource managers.
          Acceptor,       \* The set of acceptors.
          Majority,       \* The set of majorities of acceptors
          Ballot          \* The set of ballot numbers
+
+Symm == Permutations(RM) \cup Permutations(Acceptor)
 
 (***************************************************************************)
 (* We assume the following properties of the declared constants.           *)
